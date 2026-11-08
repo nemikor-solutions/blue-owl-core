@@ -22,7 +22,8 @@
         "prepublish": "npm run build",
         "referee-single": "npm run ts ./src/scripts/referee-single.ts",
         "referee": "npm run ts ./src/scripts/referee.ts",
-        "test": "npm run lint",
+        "test": "npm run lint && npm run test:board",
+        "test:board": "node -r ts-node/register -r tsconfig-paths/register test/board.cjs",
         "ts": "cross-env DEBUG=blue-owl:* ts-node -r tsconfig-paths/register",
         "timekeeper": "npm run ts ./src/scripts/timekeeper.ts"
     },
@@ -35,7 +36,8 @@
     "dependencies": {
         "debug": "^4.3.7",
         "johnny-five": "scottgonzalez/johnny-five#f548f9aed5b1992cb8f847e95b5a4583f952fc73",
-        "mqtt": "^5.10.2"
+        "mqtt": "^5.10.2",
+        "serialport": "^10.5.0"
     },
     "devDependencies": {
         "@tsconfig/node16-strictest": "^1.0.4",
