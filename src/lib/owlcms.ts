@@ -26,6 +26,12 @@ import type {
 import EventEmitter from 'node:events';
 import mqtt from 'mqtt';
 
+export type JurySize =
+    | 0
+    | 3
+    | 4
+    | 5;
+
 export type MqttProtocol =
     | 'alis'
     | 'mqtt'
@@ -50,7 +56,8 @@ export interface OwlcmsClockStartEvent {
 }
 
 export interface OwlcmsConfigEvent {
-    jurySize: 0 | 3 | 4 | 5;
+    jurySize: JurySize;
+    platformInfo: PlatformInfo[];
     platforms: string[];
     version: string;
 }
@@ -129,6 +136,11 @@ export interface OwlcmsOptions {
     mqttProtocol?: MqttProtocol;
     mqttUrl?: string;
     mqttUsername?: string | undefined | null;
+}
+
+export interface PlatformInfo {
+    jurySize: JurySize;
+    name: string;
 }
 
 const FOP_TOPICS = 'owlcms/fop/#';

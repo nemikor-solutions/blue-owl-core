@@ -77,6 +77,17 @@ The strings `bad`, `good`, and `hidden`.
 
 The numbers `1`, `2`, `3`, `4`, and `5`.
 
+#### JurySize
+
+The numbers `0`, `3`, `4`, and `5`.
+
+#### PlatformInfo
+
+The information for each platform.
+
+* jurySize (`JurySize`): The jury size for the platform.
+* name (`string`): The name of the platform.
+
 #### RefereeDecisionState
 
 The strings `bad`, `good`, and `hidden`. `hidden` means owlcms has received the referee's decision but it must not be revealed yet (e.g. during a panel vote); the jury panel shows it as green.
@@ -111,6 +122,7 @@ The `Owlcms` class provides the necessary APIs for two way communication between
     * `modules` (`Array<(jury: Jury) => void>`): A set of modules that provide hardware-specific implementations.
     * `owlcms` (`Owlcms`): An instance of `Owlcms`.
     * `platform` (`string`): The name of the platform.
+    * `platformInfo` (`Array<PlatformInfo>`):
 
 #### Modules
 

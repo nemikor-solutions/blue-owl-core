@@ -9,6 +9,7 @@ export type {
 export { default as connectBoard } from '@lib/board';
 
 export type {
+    JurySize,
     MqttProtocol,
     Official,
     OwlcmsClockStartEvent,
@@ -19,6 +20,7 @@ export type {
     OwlcmsOptions,
     OwlcmsResetDecisionsEvent,
     OwlcmsSummonEvent,
+    PlatformInfo,
 } from '@lib/owlcms';
 export { default as Owlcms } from '@lib/owlcms';
 
